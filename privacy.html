@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlipLog — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.7; max-width: 820px; margin: 0 auto; padding: 36px 20px; }
+    h1, h2 { color: #10b981; margin-top: 24px; }
+    a { color: #10b981; }
+    .lang-bar { margin-bottom: 24px; display: flex; gap: 8px; }
+    button { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    button.active { background: #10b981; color: #052e16; border-color: #10b981; }
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">← SlipLog Home</a></p>
+  <div class="lang-bar">
+    <button onclick="show('en')" id="b-en" class="active">English</button>
+    <button onclick="show('ko')" id="b-ko">한국어</button>
+    <button onclick="show('es')" id="b-es">Español (MX)</button>
+  </div>
+
+  <div id="sec-en" class="section active">
+    <h1>Privacy Policy</h1>
+    <p>Effective Date: December 14, 2026</p>
+    <h2>1. On-Device Data Storage</h2>
+    <p>SlipLog is an offline-first application. All receipt images, OCR text, expense amounts, projects, and categories are stored locally on your iPhone. We do not operate a backend server and never upload your receipt images or financial records.</p>
+    <h2>2. Camera &amp; Photo Library</h2>
+    <p>Camera and Photo Library permissions are used solely to capture or import receipt images for on-device OCR processing using Apple VisionKit and Vision frameworks.</p>
+    <h2>3. Analytics &amp; Crash Reporting</h2>
+    <p>SlipLog uses Firebase Analytics and Firebase Crashlytics to collect anonymous, non-PII app stability and feature usage diagnostics (e.g., crash stack traces, screen events). No receipt amounts, merchant names, or images are ever logged.</p>
+    <h2>4. In-App Purchases</h2>
+    <p>Purchases are processed securely by Apple via StoreKit 2. We do not collect or store payment card details.</p>
+    <h2>5. Contact</h2>
+    <p>For privacy questions, email <a href="mailto:esc166@gmail.com">esc166@gmail.com</a>.</p>
+  </div>
+
+  <div id="sec-ko" class="section">
+    <h1>개인정보 처리방침</h1>
+    <p>시행일: 2026년 12월 14일</p>
+    <h2>1. 기기 내 로컬 저장</h2>
+    <p>SlipLog는 100% 오프라인 우선 앱입니다. 모든 영수증 이미지, OCR 텍스트, 지출 금액, 프로젝트 및 카테고리 정보는 사용자의 iPhone 내부에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+    <h2>2. 카메라 및 사진 보관함 권한</h2>
+    <p>카메라 및 사진 보관함 권한은 Apple VisionKit 및 Vision을 이용한 기기 내 영수증 스캔과 OCR 추출 목적으로만 사용됩니다.</p>
+    <h2>3. 앱 안정성 진단</h2>
+    <p>앱 오류 개선을 위해 Firebase Analytics 및 Crashlytics를 통해 개인을 식별할 수 없는 비식별 진단 정보만 수집하며, 영수증 이미지·상호명·금액 등 민감한 금융 데이터는 일절 수집하지 않습니다.</p>
+    <h2>4. 문의</h2>
+    <p>개인정보 관련 문의: <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>
+  </div>
+
+  <div id="sec-es" class="section">
+    <h1>Política de Privacidad</h1>
+    <p>Fecha de vigencia: 14 de diciembre de 2026</p>
+    <h2>1. Almacenamiento en el Dispositivo</h2>
+    <p>SlipLog funciona 100% sin internet. Todas las fotos de recibos, textos OCR, montos y proyectos se guardan exclusivamente en tu iPhone y nunca se suben a servidores externos.</p>
+    <h2>2. Cámara y Fototeca</h2>
+    <p>Los permisos de Cámara y Fototeca se utilizan únicamente para escanear o importar recibos mediante Apple VisionKit y Vision en tu dispositivo.</p>
+    <h2>3. Diagnósticos Anónimos</h2>
+    <p>Utilizamos Firebase Analytics y Crashlytics únicamente para métricas anónimas de estabilidad, sin registrar nombres de comercios, montos ni imágenes.</p>
+    <h2>4. Contacto</h2>
+    <p>Si tienes dudas, escribe a <a href="mailto:esc166@gmail.com">esc166@gmail.com</a>.</p>
+  </div>
+
+  <script>
+    function show(l) {
+      ['en','ko','es'].forEach(x => {
+        document.getElementById('sec-' + x).classList.toggle('active', x === l);
+        document.getElementById('b-' + x).classList.toggle('active', x === l);
+      });
+    }
+  </script>
+</body>
+</html>

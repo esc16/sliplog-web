@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlipLog — Offline Receipt Scanner &amp; Tax Expense Tracker</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 860px; margin: 0 auto; padding: 40px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 56px; height: 56px; border-radius: 14px; }
+    .lang-switch button { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .lang-switch button.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .hero { background: var(--card); padding: 32px; border-radius: 20px; margin-bottom: 28px; }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
+    .cta { display: inline-block; background: var(--accent); color: #052e16; font-weight: 700; padding: 12px 22px; border-radius: 12px; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .card { background: var(--card); padding: 20px; border-radius: 14px; }
+    .card h3 { margin-bottom: 8px; color: var(--accent); font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer { border-top: 1px solid #334155; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="assets/app_icon.png" alt="SlipLog App Icon" />
+        <div>
+          <strong>SlipLog</strong><br />
+          <small style="color: var(--muted);">iOS Receipt Scanner &amp; Tax Tracker</small>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+        <button onclick="setLang('ko')" id="btn-ko">한국어</button>
+        <button onclick="setLang('es')" id="btn-es">ES-MX</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 data-i18n="hero_title">Scan Receipts in 1 Second. 100% Offline.</h1>
+      <p data-i18n="hero_sub">Built for 1099 contractors, tradespeople, freelancers, and small businesses. No login, no cloud servers, and no pricey monthly subscriptions.</p>
+      <a class="cta" href="support.html" data-i18n="hero_cta">Get Support</a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-i18n="f1_title">On-Device OCR</h3>
+        <p data-i18n="f1_body">Extracts merchant, date, tax, and total in English, Spanish, and Korean right on your iPhone.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2_title">Accountant-Ready PDF &amp; CSV</h3>
+        <p data-i18n="f2_body">Export multi-page Schedule C PDFs with a 2x2 grid of original receipt photos and UTF-8 BOM CSVs.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3_title">Local ZIP Backup</h3>
+        <p data-i18n="f3_body">Keep full ownership of your data. Export and restore all receipts and images as a portable .zip file.</p>
+      </div>
+    </section>
+
+    <footer>
+      <a href="privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+      <a href="terms.html" data-i18n="nav_terms">Terms of Use</a>
+      <a href="support.html" data-i18n="nav_support">Support</a>
+      <span>© 2026 Oryong Kim • esc166@gmail.com</span>
+    </footer>
+  </div>
+
+  <script>
+    const dict = {
+      en: {
+        hero_title: "Scan Receipts in 1 Second. 100% Offline.",
+        hero_sub: "Built for 1099 contractors, tradespeople, freelancers, and small businesses. No login, no cloud servers, and no pricey monthly subscriptions.",
+        hero_cta: "Get Support",
+        f1_title: "On-Device OCR",
+        f1_body: "Extracts merchant, date, tax, and total in English, Spanish, and Korean right on your iPhone.",
+        f2_title: "Accountant-Ready PDF & CSV",
+        f2_body: "Export multi-page Schedule C PDFs with a 2x2 grid of original receipt photos and UTF-8 BOM CSVs.",
+        f3_title: "Local ZIP Backup",
+        f3_body: "Keep full ownership of your data. Export and restore all receipts and images as a portable .zip file.",
+        nav_privacy: "Privacy Policy", nav_terms: "Terms of Use", nav_support: "Support"
+      },
+      ko: {
+        hero_title: "영수증을 1초 만에 스캔하세요. 100% 오프라인.",
+        hero_sub: "개인사업자, 프리랜서, 현장 자영업자를 위한 경비·세금 장부 앱. 로그인도, 외부 서버 전송도, 비싼 월 구독도 없습니다.",
+        hero_cta: "고객 지원",
+        f1_title: "온디바이스 OCR",
+        f1_body: "한국어, 영어, 스페인어 영수증의 상호명, 날짜, 부가세, 총액을 기기 내에서 즉시 추출합니다.",
+        f2_title: "세무사 제출용 PDF & CSV",
+        f2_body: "2×2 원본 영수증 이미지가 첨부된 다중 페이지 PDF와 한글 깨짐 없는 UTF-8 CSV를 즉시 생성합니다.",
+        f3_title: "로컬 ZIP 백업",
+        f3_body: "모든 영수증 데이터와 원본 이미지를 휴대용 .zip 파일로 내보내고 언제든 복원할 수 있습니다.",
+        nav_privacy: "개인정보 처리방침", nav_terms: "이용약관", nav_support: "고객 지원"
+      },
+      es: {
+        hero_title: "Escanea Recibos en 1 Segundo. 100% Sin Internet.",
+        hero_sub: "Diseñado para contratistas, trabajadores independientes y pequeños negocios. Sin cuentas, sin nube y sin suscripciones caras.",
+        hero_cta: "Soporte",
+        f1_title: "OCR en el Dispositivo",
+        f1_body: "Extrae comercio, fecha, IVA y total en español, inglés y coreano directamente en tu iPhone.",
+        f2_title: "PDF y CSV para Contador",
+        f2_body: "Exporta reportes PDF multipágina con fotos originales en cuadrícula 2x2 y archivos CSV para Excel.",
+        f3_title: "Respaldo Local ZIP",
+        f3_body: "Mantén el control total de tus datos. Exporta y restaura todos tus recibos e imágenes en un archivo .zip.",
+        nav_privacy: "Privacidad", nav_terms: "Términos de Uso", nav_support: "Soporte"
+      }
+    };
+    function setLang(l) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[l][k]) el.textContent = dict[l][k];
+      });
+      ['en','ko','es'].forEach(x => document.getElementById('btn-' + x).classList.toggle('active', x === l));
+    }
+  </script>
+</body>
+</html>
